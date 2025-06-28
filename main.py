@@ -1,5 +1,9 @@
 def gen_task(task_id=1):
     from pylatex import Document, NoEscape
+    import os
+
+    # Убедитесь, что папка build существует
+    os.makedirs('build', exist_ok=True)
 
     # Создаем документ с нужным классом и опциями
     doc = Document(
@@ -16,12 +20,12 @@ def gen_task(task_id=1):
 
     # Вставляем команду \include{./answers/1} как raw LaTeX
     task_id = 1
-    doc.append(NoEscape(rf'\include{{./answers/{task_id}}}'))
+    doc.append(NoEscape(rf'\input{{../answers/{task_id}}}'))
 
 
     # Генерируем PDF или .tex-файл
     doc.generate_pdf(
-        'main',
+        'build/main',
         clean_tex=False,
         compiler='lualatex'
         )
