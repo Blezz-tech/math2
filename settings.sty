@@ -1,0 +1,25 @@
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\usepackage[inline]{enumitem}
+\usepackage{tikz}
+\usepackage{pgfplots}
+
+% Polyglossia для языков
+\usepackage{polyglossia}
+\setmainlanguage{russian}
+\setotherlanguage{english}
+
+% Fontspec и настройка шрифтов для языков и математики
+\usepackage{fontspec}
+\setmainfont{Noto Serif} % основной текст — русский
+\newfontfamily\englishfont{Latin Modern Roman} % английский
+\setmathfont{Latin Modern Math} % математика
+
+% Добавляем необходимые пакеты и параметры
+\pgfplotsset{compat=1.18}
+
+
+% create command \asbuk for lists
+\makeatletter
+\AddEnumerateCounter{\asbuk}{\russian@asbuk@alph}{щ} % section 8.1
+\makeatother

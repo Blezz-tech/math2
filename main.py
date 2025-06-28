@@ -12,39 +12,24 @@ def gen_task(task_id=1):
 
         fontenc=None,
         inputenc=None,
-        textcomp=False
+        textcomp=False,
+        lmodern=False,
+        # lastpage=False
     )
 
-    # Polyglossia для языков
-    doc.packages.append(NoEscape(r'\usepackage{polyglossia}'))
-    doc.preamble.append(NoEscape(r'\setmainlanguage{russian}'))
-    doc.preamble.append(NoEscape(r'\setotherlanguage{english}'))
-
-    # Fontspec и настройка шрифтов для языков и математики
-    doc.packages.append(NoEscape(r'\usepackage{fontspec}'))
-    doc.preamble.append(NoEscape(r'\setmainfont{Noto Serif}'))  # основной текст — русский
-    doc.preamble.append(NoEscape(r'\newfontfamily\englishfont{Latin Modern Roman}'))  # английский
-    doc.preamble.append(NoEscape(r'\setmathfont{Latin Modern Math}'))  # математика
-
-    # Добавляем необходимые пакеты и параметры
-    doc.packages.append(NoEscape(r'\usepackage{amsmath}'))
-    doc.packages.append(NoEscape(r'\usepackage{unicode-math}'))
-    doc.packages.append(NoEscape(r'\usepackage{enumitem}'))
-    doc.packages.append(NoEscape(r'\usepackage{paralist}'))
-    doc.packages.append(NoEscape(r'\usepackage{pgfplots}'))
-    doc.preamble.append(NoEscape(r'\pgfplotsset{compat=1.18}'))
+    doc.packages.append(NoEscape(rf'\usepackage{{settings}}'))
 
     # Вставляем команду \include{./answers/1} как raw LaTeX
-    doc.append(NoEscape(rf'\input{{../tasks/{task_id}}}'))
-    doc.append(NoEscape(rf'\input{{../answers/{task_id}}}'))
+    doc.append(NoEscape(rf'\input{{tasks/{task_id}}}'))
+    doc.append(NoEscape(rf'\input{{answers/{task_id}}}'))
 
 
     # Генерируем PDF или .tex-файл
     doc.generate_pdf(
-        f"build/task_{task_id}",
+        f"task_{task_id}",
         clean_tex=False,
         compiler='latexmk',
-        compiler_args=['-lualatex']
+        compiler_args=['-lualatex', '-outdir=build']
     )
 
 
