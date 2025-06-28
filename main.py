@@ -19,7 +19,7 @@ def gen_task(task_id=1):
     doc.preamble.append(NoEscape(r'\pgfplotsset{compat=1.18}'))
 
     # Вставляем команду \include{./answers/1} как raw LaTeX
-    task_id = 1
+    doc.append(NoEscape(rf'\input{{../tasks/{task_id}}}'))
     doc.append(NoEscape(rf'\input{{../answers/{task_id}}}'))
 
 
@@ -53,4 +53,4 @@ def test():
         print(x2)
 
 
-gen_task()
+gen_task(2)
