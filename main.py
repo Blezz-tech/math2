@@ -10,6 +10,7 @@ def gen_task(task_id=1):
         documentclass='article',
         document_options=['tikz', 'border=10pt']
     )
+    doc.packages.append(NoEscape(r'\usepackage{amsmath}'))
     doc.packages.append(NoEscape(r'\usepackage{unicode-math}'))
 
     # Polyglossia для языков
