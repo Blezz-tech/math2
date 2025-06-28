@@ -8,7 +8,11 @@ def gen_task(task_id=1):
     # Создаем документ с нужным классом и опциями
     doc = Document(
         documentclass='article',
-        document_options=['tikz', 'border=10pt']
+        # document_options=['tikz', 'border=10pt'],
+
+        fontenc=None,
+        inputenc=None,
+        textcomp=False
     )
 
     # Polyglossia для языков
@@ -26,6 +30,7 @@ def gen_task(task_id=1):
     doc.packages.append(NoEscape(r'\usepackage{amsmath}'))
     doc.packages.append(NoEscape(r'\usepackage{unicode-math}'))
     doc.packages.append(NoEscape(r'\usepackage{enumitem}'))
+    doc.packages.append(NoEscape(r'\usepackage{paralist}'))
     doc.packages.append(NoEscape(r'\usepackage{pgfplots}'))
     doc.preamble.append(NoEscape(r'\pgfplotsset{compat=1.18}'))
 
