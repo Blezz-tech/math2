@@ -8,11 +8,20 @@ def gen_task(task_id=1):
     # Создаем документ с нужным классом и опциями
     doc = Document(
         documentclass='standalone',
-        document_options=[
-            'tikz',
-            'border=10pt',
-            ]
-        )
+        document_options=['tikz', 'border=10pt']
+    )
+    doc.packages.append(NoEscape(r'\usepackage{unicode-math}'))
+
+    # Polyglossia для языков
+    doc.packages.append(NoEscape(r'\usepackage{polyglossia}'))
+    doc.preamble.append(NoEscape(r'\setmainlanguage{russian}'))
+    doc.preamble.append(NoEscape(r'\setotherlanguage{english}'))
+
+    # Fontspec и настройка шрифтов для языков и математики
+    doc.packages.append(NoEscape(r'\usepackage{fontspec}'))
+    doc.preamble.append(NoEscape(r'\setmainfont{Noto Serif}'))  # основной текст — русский
+    doc.preamble.append(NoEscape(r'\newfontfamily\englishfont{Latin Modern Roman}'))  # английский
+    doc.preamble.append(NoEscape(r'\setmathfont{Latin Modern Math}'))  # математика
 
     # Добавляем необходимые пакеты и параметры
     doc.packages.append(NoEscape(r'\usepackage{pgfplots}'))
@@ -24,11 +33,7 @@ def gen_task(task_id=1):
 
 
     # Генерируем PDF или .tex-файл
-    doc.generate_pdf(
-        'build/main',
-        clean_tex=False,
-        compiler='lualatex'
-        )
+    doc.generate_pdf(f"build/task_{task_id}", clean_tex=False, compiler='lualatex')
 
 def test():
     x = [
@@ -53,4 +58,5 @@ def test():
         print(x2)
 
 
-gen_task(2)
+for i in range(1, 3):
+    gen_task(i)
