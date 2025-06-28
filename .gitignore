@@ -3,3 +3,8 @@
 *.pdf
 main.tex
 build/
+
+*.tex
+!answers/*.tex
+!solution/*.tex
+!tasks/*.tex
