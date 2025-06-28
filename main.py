@@ -34,7 +34,12 @@ def gen_task(task_id=1):
 
 
     # Генерируем PDF или .tex-файл
-    doc.generate_pdf(f"build/task_{task_id}", clean_tex=False, compiler='lualatex')
+    doc.generate_pdf(
+        f"build/task_{task_id}",
+        clean_tex=False,
+        compiler='latexmk',
+        compiler_args=['-lualatex']
+    )
 
 
 def test():
