@@ -10,9 +10,6 @@ def gen_task(task_id=1):
         documentclass='article',
         document_options=['tikz', 'border=10pt']
     )
-    doc.packages.append(NoEscape(r'\usepackage{amsmath}'))
-    doc.packages.append(NoEscape(r'\usepackage{unicode-math}'))
-    doc.packages.append(NoEscape(r'\usepackage{enumitem}'))
 
     # Polyglossia для языков
     doc.packages.append(NoEscape(r'\usepackage{polyglossia}'))
@@ -26,6 +23,9 @@ def gen_task(task_id=1):
     doc.preamble.append(NoEscape(r'\setmathfont{Latin Modern Math}'))  # математика
 
     # Добавляем необходимые пакеты и параметры
+    doc.packages.append(NoEscape(r'\usepackage{amsmath}'))
+    doc.packages.append(NoEscape(r'\usepackage{unicode-math}'))
+    doc.packages.append(NoEscape(r'\usepackage{enumitem}'))
     doc.packages.append(NoEscape(r'\usepackage{pgfplots}'))
     doc.preamble.append(NoEscape(r'\pgfplotsset{compat=1.18}'))
 
