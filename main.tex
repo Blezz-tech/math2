@@ -4,24 +4,6 @@
 
 \begin{document}
 
-\begin{tikzpicture}[scale=2]
-  % Оси
-  \draw[->] (-1.2,0) -- (1.2,0) node[right] {$x$};
-  \draw[->] (0,-1.2) -- (0,1.2) node[above] {$y$};
-  % Единичная окружность
-  \draw (0,0) circle (1);
-  % Сектор (0; pi]
-  \fill[green!20, opacity=0.6] (0,0) -- (0:1) arc (0:180:1) -- cycle;
-  % Углы, где sin(x) = 1/2
-  \draw[thick,red] (0,0) -- ({cos(30)},{sin(30)});
-  \draw[thick,blue] (0,0) -- ({cos(150)},{sin(150)});
-  % Точки на окружности
-  \fill[red] ({cos(30)},{sin(30)}) circle (0.03) node[above right] {$\frac{\pi}{6}$};
-  \fill[blue] ({cos(150)},{sin(150)}) circle (0.03) node[above left] {$\frac{5\pi}{6}$};
-  % Горизонтальная линия y=1/2
-  \draw[dashed] (-1.1,0.5) -- (1.1,0.5) node[right] {$y=\frac{1}{2}$};
-\end{tikzpicture}
-
-
+\include{./answers/1}
 
 \end{document}
