@@ -12,6 +12,7 @@ def gen_task(task_id=1):
     )
     doc.packages.append(NoEscape(r'\usepackage{amsmath}'))
     doc.packages.append(NoEscape(r'\usepackage{unicode-math}'))
+    doc.packages.append(NoEscape(r'\usepackage{enumitem}'))
 
     # Polyglossia для языков
     doc.packages.append(NoEscape(r'\usepackage{polyglossia}'))
