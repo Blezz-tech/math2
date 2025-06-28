@@ -7,7 +7,7 @@ def gen_task(task_id=1):
 
     # Создаем документ с нужным классом и опциями
     doc = Document(
-        documentclass='standalone',
+        documentclass='article',
         document_options=['tikz', 'border=10pt']
     )
     doc.packages.append(NoEscape(r'\usepackage{unicode-math}'))
@@ -35,6 +35,7 @@ def gen_task(task_id=1):
     # Генерируем PDF или .tex-файл
     doc.generate_pdf(f"build/task_{task_id}", clean_tex=False, compiler='lualatex')
 
+
 def test():
     x = [
         {
@@ -58,5 +59,15 @@ def test():
         print(x2)
 
 
-for i in range(1, 3):
-    gen_task(i)
+import sys
+import subprocess
+
+match len(sys.argv):
+    case 1:
+        print("Нет параметров")
+    case 2:
+        x = sys.argv[1]
+        gen_task(x)
+        subprocess.Popen(['xdg-open', f"./build/task_{x}.pdf"])
+    case _:
+        print("Слишком много параметров")
