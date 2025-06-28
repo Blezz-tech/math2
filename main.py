@@ -18,11 +18,9 @@ def gen_task(task_id=1):
     )
 
     doc.packages.append(NoEscape(rf'\usepackage{{settings}}'))
-
-    # Вставляем команду \include{./answers/1} как raw LaTeX
     doc.append(NoEscape(rf'\input{{tasks/{task_id}}}'))
+    doc.append(NoEscape(rf'\input{{solution/{task_id}}}'))
     doc.append(NoEscape(rf'\input{{answers/{task_id}}}'))
-
 
     # Генерируем PDF или .tex-файл
     doc.generate_pdf(
