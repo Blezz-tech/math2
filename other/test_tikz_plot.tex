@@ -1,0 +1,76 @@
+\begin{tikzpicture}[tdplot_main_coords, scale=4]
+
+% Точки плоскости B, K, M
+\coordinate (B) at (0,0,0);
+\coordinate (K) at (1,0,0);
+\coordinate (M) at (0.5,0.8,0);
+
+% Рисуем плоскость BKM (треугольник)
+\filldraw[fill=blue!20, opacity=0.5] (B) -- (K) -- (M) -- cycle;
+\draw[thick] (B) -- (K) -- (M) -- cycle;
+
+% Центр плоскости (примерно)
+\coordinate (L) at (0.5,0.3,0);
+
+% Нормаль n к плоскости BKM, исходящая из L
+% Нормаль направлена вверх по оси z
+\coordinate (n) at (0,0,1);
+\draw[->, thick, red] (L) -- ++(n) node[above] {$\mathbf{n}$};
+
+% Точка N - точка вне плоскости (над плоскостью)
+\coordinate (N) at (0.7,0.5,0.8);
+
+% Вектор ND, проходящий через L (предположим, D на линии ND)
+% Пусть D - точка на линии ND, например, в направлении от N через L
+% Вектор ND = L -> D = (L->N) умноженный на -1.5 (продолжение в другую сторону)
+\coordinate (D) at ($ (L)!-1.5!(N) $);
+
+\draw[->, thick, green] (N) -- (D) node[left] {$\mathbf{ND}$};
+
+% Проекция точки N на плоскость BKM - точка H (основание перпендикуляра)
+% Точка H — проекция N на плоскость, то есть точка пересечения перпендикуляра из N на плоскость
+% Для плоскости z=0 проекция просто (x,y,0)
+\coordinate (H) at (0.7,0.5,0);
+
+% Вектор HL - проекция вектора ND на плоскость BKM
+\draw[->, thick, orange] (H) -- (L) node[below left] {$\mathbf{HL}$};
+
+% Вектор NH
+\draw[->, thick, purple] (N) -- (H) node[right] {$\mathbf{NH}$};
+
+% Отметим точки
+\foreach \p/\name in {B/B, K/K, M/M, L/L, N/N, H/H, D/D}
+  \filldraw[black] (\p) circle (0.7pt) node[below right] {\name};
+
+% Прямой угол между HL и NH (в точке H)
+% Рисуем маленький квадрат
+\draw (H) ++(0.05,0,0) -- ++(0,0.05,0) -- ++(-0.05,0,0);
+
+% Углы HLN = α и HNL = β
+% Угол HLN — угол в точке L между HL и NL (вектор NL = L->N)
+% Вектор L->N
+\coordinate (LN) at ($ (N) - (L) $);
+
+% Для обозначения углов используем pic
+
+% Угол HLN (в точке L)
+\pic [draw=black, ->, "$\alpha$", angle eccentricity=1.5, angle radius=7mm]
+{angle = H--L--N};
+
+% Угол HNL (в точке N)
+\pic [draw=black, ->, "$\beta$", angle eccentricity=1.5, angle radius=7mm]
+{angle = H--N--L};
+
+% Прямой угол между нормалью n и плоскостью BKM
+% Можно показать угол между n и вектором HL (который лежит в плоскости)
+% Или показать угол между n и вектором (например) LK (в плоскости)
+
+% Нарисуем маленький прямой угол у точки L между n и LK
+% Вектор LK
+\coordinate (LK) at ($ (K) - (L) $);
+
+% Для визуализации прямого угла между n и плоскостью нарисуем угол между n и LK
+\pic [draw=black, "$90^\circ$", angle eccentricity=1.5, angle radius=5mm]
+{angle = LK--L--{(L)+(n)}};
+
+\end{tikzpicture}

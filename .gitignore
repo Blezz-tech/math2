@@ -8,3 +8,4 @@ build/
 !answers/*.tex
 !solution/*.tex
 !tasks/*.tex
+!other/*.tex
